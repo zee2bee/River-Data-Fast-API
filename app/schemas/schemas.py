@@ -1,6 +1,10 @@
 from pydantic import BaseModel
 from typing import Optional
-from datetime import datetime
+
+
+# =========================
+# DAM SCHEMAS
+# =========================
 
 class DamBase(BaseModel):
     name: str
@@ -10,15 +14,22 @@ class DamBase(BaseModel):
     water_level: float
     remarks: Optional[str] = None
 
+
 class DamCreate(DamBase):
     pass
 
-class DamUpdate(DamBase):
-    pass
+
+class DamUpdate(BaseModel):
+    name: Optional[str] = None
+    location: Optional[str] = None
+    inflow: Optional[float] = None
+    outflow: Optional[float] = None
+    water_level: Optional[float] = None
+    remarks: Optional[str] = None
+
 
 class DamRead(DamBase):
     id: int
-    created_at: datetime
 
     class Config:
         from_attributes = True

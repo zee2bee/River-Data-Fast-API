@@ -1,54 +1,28 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
 from app.database.database import engine
-from app.models import models
+from app.models import models, river
+from app.routers import dam, dam_user, dam_admin
 
-# Routers
-from app.routers import dam_user, dam_admin
-
-
-# =========================
-# Database tables create
-# =========================
 models.Base.metadata.create_all(bind=engine)
+river.Base.metadata.create_all(bind=engine)
 
-
-# =========================
-# FastAPI app init
-# =========================
 app = FastAPI(
-    title="Dam Data Management API",
-    description="Backend API for managing river and dam data (Mobile + Web)",
+    title="Dam & River Monitoring API",
     version="1.0.0"
 )
 
-
-# =========================
-# CORS Middleware
-# =========================
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],          # abhi Flutter + React dono allow
-    allow_credentials=True,
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+app.include_router(dam.router)
+app.include_router(dam_user.router)
+app.include_router(dam_admin.router)
 
-# =========================
-# Routers include
-# =========================
-app.include_router(dam_user.router)   # Mobile + Web USER
-app.include_router(dam_admin.router)  # Web ADMIN only
-
-
-# =========================
-# Root route
-# =========================
 @app.get("/")
 def root():
-    return {
-        "message": "Welcome to the Dam Data Management API",
-        "status": "Backend is running successfully"
-    }
+    return {"status": "Backend Running Successfully"}
