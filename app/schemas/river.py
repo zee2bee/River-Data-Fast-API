@@ -1,41 +1,32 @@
 from pydantic import BaseModel
 from typing import Optional
 
-# ------------------------
-# Nested Schemas
-# ------------------------
+# -------- NESTED --------
 
 class IndusTarbela(BaseModel):
-    level_feet: Optional[float]
     inflow: Optional[float]
     outflow: Optional[float]
-
+    level: Optional[float]
 
 class KabulNowshera(BaseModel):
     inflow: Optional[float]
 
-
 class JhelumMangla(BaseModel):
-    level_feet: Optional[float]
     inflow: Optional[float]
     outflow: Optional[float]
-
+    level: Optional[float]
 
 class ChenabMarala(BaseModel):
     inflow: Optional[float]
-
 
 class SystemInflows(BaseModel):
     current_year: Optional[float]
     last_year: Optional[float]
     avg_10_years: Optional[float]
 
+# -------- CREATE --------
 
-# ------------------------
-# Main Schemas
-# ------------------------
-
-class RiverDataCreate(BaseModel):
+class RiverCreate(BaseModel):
     date: str
     indus_tarbela: Optional[IndusTarbela]
     kabul_nowshera: Optional[KabulNowshera]
@@ -43,13 +34,10 @@ class RiverDataCreate(BaseModel):
     chenab_marala: Optional[ChenabMarala]
     system_inflows: Optional[SystemInflows]
 
+# -------- UPDATE --------
 
-class RiverDataUpdate(RiverDataCreate):
-    pass
-
-
-class RiverDataRead(RiverDataCreate):
-    id: int
-
-    class Config:
-        from_attributes = True
+class RiverUpdate(BaseModel):
+    inflow: Optional[float]
+    outflow: Optional[float]
+    water_level: Optional[float]
+    date: Optional[str]
