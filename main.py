@@ -1,16 +1,15 @@
 from app.routers import river
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.database.database import engine
-from app.models import models, river
+from app.database.database import engine, Base
 from app.routers.river import router as river_router
+from app.models.river import RiverData
 
-models.Base.metadata.create_all(bind=engine)
-river.Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(
     title="River inflow & outflow Monitoring API",
-    version="1.0.0"
+    
 )
 
 app.add_middleware(
@@ -19,7 +18,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
+Base.metadata.create_all(bind=engine)
 app.include_router(river_router)
 
 

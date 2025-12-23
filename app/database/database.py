@@ -1,6 +1,10 @@
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base
+
+
+
 
 DATABASE_URL = "postgresql://postgres:rajudhani555@localhost:5432/water_system"
 
