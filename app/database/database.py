@@ -6,7 +6,7 @@ from sqlalchemy.orm import declarative_base
 
 
 
-DATABASE_URL = "postgresql://postgres:rajudhani555@localhost:5432/water_system"
+DATABASE_URL = "postgresql://postgres:awais01@localhost:5432/water_system"
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
