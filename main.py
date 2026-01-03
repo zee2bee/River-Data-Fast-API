@@ -5,8 +5,6 @@ from app.database.database import engine, Base
 from app.routers.river import router as river_router
 from app.models.river import RiverData
 
-
-
 app = FastAPI(
     title="River inflow & outflow Monitoring API",
     
@@ -17,6 +15,7 @@ app.add_middleware(
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=True,
 )
 Base.metadata.create_all(bind=engine)
 app.include_router(river_router)

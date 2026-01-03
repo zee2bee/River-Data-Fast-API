@@ -3,10 +3,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.orm import declarative_base
 
-
-
-
-DATABASE_URL = "postgresql://postgres:awais01@localhost:5432/water_system"
+DATABASE_URL = "postgresql://postgres:qwerty0099@localhost:5432/water_system"
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
